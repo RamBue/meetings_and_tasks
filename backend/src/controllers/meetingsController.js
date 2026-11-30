@@ -89,16 +89,38 @@ export async function getMeetingById(req, res) {
     const dayEnd = new Date(dayStart);
     dayEnd.setDate(dayEnd.getDate() + 1);
 
-    // Nur Pendenzen ohne Traktandum-Bezug gehören in diesen Block –
-    // neue Pendenzen werden direkt beim jeweiligen Traktandum erfasst
-    const tasks = await Task.find({
-      dueDate: { $gte: dayStart, $lt: dayEnd },
-      agendaItemId: null,
-    }).sort({ dueDate: 1 });
-
     const agendaItems = await AgendaItem.find({ meetingId: meeting._id })
       .populate("responsibleUser", "name")
       .sort({ createdAt: 1 });
+
+    // Zeitraum der fälligen Pendenzen: vom Tag nach dem letzten Meeting (egal
+    // welcher Kategorie) bis und mit dem Tag dieses Meetings. Die Pendenzen,
+    // die am Tag des letzten Meetings fällig waren, gehörten noch zu diesem.
+    // Gibt es kein früheres Meeting, zählt nur der Tag dieses Meetings. Findet
+    // das letzte Meeting am selben Tag statt, beginnt der Zeitraum an diesem Tag.
+    const previousMeeting = await Meeting.findOne({
+      _id: { $ne: meeting._id },
+      startsAt: { $lt: meeting.startsAt },
+    }).sort({ startsAt: -1 });
+
+    let rangeStart = dayStart;
+    if (previousMeeting) {
+      const previousDay = new Date(previousMeeting.startsAt);
+      const dayAfterPrevious = new Date(
+        previousDay.getFullYear(),
+        previousDay.getMonth(),
+        previousDay.getDate() + 1,
+      );
+      if (dayAfterPrevious < dayStart) rangeStart = dayAfterPrevious;
+    }
+
+    // Ausgenommen sind Pendenzen, die bei einem Traktandum dieses Meetings
+    // erfasst wurden, denn die erscheinen schon dort. Pendenzen aus anderen
+    // Meetings haben ein Traktandum und gehören hierher.
+    const tasks = await Task.find({
+      dueDate: { $gte: rangeStart, $lt: dayEnd },
+      agendaItemId: { $nin: agendaItems.map((item) => item._id) },
+    }).sort({ dueDate: 1 });
 
     res.status(200).json({ meeting, tasks, agendaItems });
   } catch (error) {
