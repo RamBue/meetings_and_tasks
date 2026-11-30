@@ -161,7 +161,7 @@ Alle Routen liegen unter `/api` und verlangen eine Anmeldung (siehe oben). Die R
 |---|---|---|
 | `/api/tasks` | Pendenzen | Filter: `status`, `meetingId`, `agendaItemId`, `assignedUser` |
 | `/api/meetings` | Meetings | `GET /:id` liefert Meeting, fällige Pendenzen und Traktanden |
-| `/api/meetings/:id/protocol` | Protokoll-PDF | `POST` lädt hoch (max. 20 MB, nur PDF) |
+| `/api/meetings/:id/protocol` | Protokoll-PDF | `POST` lädt hoch (max. 20 MB, nur PDF), `DELETE` löscht die Datei und setzt Genehmigung und Korrekturen zurück |
 | `/api/meetings/:id/protocol/download` | Protokoll-PDF | `GET` lädt herunter |
 | `/api/agenda-items` | Traktanden | Filter: `meetingId` |
 | `/api/decisions` | Entscheide | Filter: `meetingId`, `agendaItemId`. Die Nummer wird pro Meeting automatisch vergeben |

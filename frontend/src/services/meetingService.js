@@ -84,6 +84,18 @@ export async function uploadProtocol(id, file) {
   return response.json();
 }
 
+export async function deleteProtocol(id) {
+  const response = await apiFetch(`${API_URL}/${id}/protocol`, {
+    method: "DELETE",
+  });
+
+  if (!response.ok) {
+    throw await apiError(response, "Protokoll konnte nicht gelöscht werden");
+  }
+
+  return response.json();
+}
+
 // Lädt das Protokoll mit Anmeldung herunter. Ein einfacher Link kann das Token
 // nicht mitschicken, deshalb wird die Datei abgerufen und lokal gespeichert.
 export async function downloadProtocol(id, fileName) {

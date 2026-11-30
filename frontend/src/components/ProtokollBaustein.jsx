@@ -3,10 +3,12 @@ import Card from "react-bootstrap/Card";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
 import Stack from "react-bootstrap/Stack";
+import Modal from "react-bootstrap/Modal";
 import {
   updateMeeting,
   uploadProtocol,
   downloadProtocol,
+  deleteProtocol,
 } from "../services/meetingService";
 import { errorMessage } from "../services/apiError";
 
@@ -17,6 +19,8 @@ function ProtokollBaustein({ meeting, onSaved }) {
   );
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [showDelete, setShowDelete] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState("");
 
   const resetForm = () => {
@@ -37,6 +41,23 @@ function ProtokollBaustein({ meeting, onSaved }) {
     } catch (err) {
       console.error(err);
       setError(errorMessage(err, "Protokoll konnte nicht heruntergeladen werden"));
+    }
+  };
+
+  const handleDelete = async () => {
+    setDeleting(true);
+    setError("");
+
+    try {
+      await deleteProtocol(meeting._id);
+      setShowDelete(false);
+      onSaved();
+    } catch (err) {
+      console.error(err);
+      setError(errorMessage(err, "Protokoll konnte nicht gelöscht werden"));
+      setShowDelete(false);
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -108,13 +129,26 @@ function ProtokollBaustein({ meeting, onSaved }) {
             <div>
               <strong>Dokument:</strong>{" "}
               {meeting.protocolOriginalName ? (
-                <Button
-                  variant="link"
-                  className="p-0 align-baseline"
-                  onClick={handleDownload}
-                >
-                  {meeting.protocolOriginalName}
-                </Button>
+                <>
+                  <Button
+                    variant="link"
+                    className="p-0 align-baseline"
+                    onClick={handleDownload}
+                  >
+                    {meeting.protocolOriginalName}
+                  </Button>
+                  <Button
+                    variant="outline-danger"
+                    size="sm"
+                    className="ms-3"
+                    onClick={() => {
+                      setError("");
+                      setShowDelete(true);
+                    }}
+                  >
+                    Löschen
+                  </Button>
+                </>
               ) : (
                 "–"
               )}
@@ -151,6 +185,39 @@ function ProtokollBaustein({ meeting, onSaved }) {
 
           {error && <div className="text-danger mt-2">{error}</div>}
         </Card.Body>
+
+        <Modal
+          show={showDelete}
+          onHide={() => setShowDelete(false)}
+          centered
+          className="text-body"
+        >
+          <Modal.Header closeButton>
+            <Modal.Title>Protokoll löschen</Modal.Title>
+          </Modal.Header>
+          <Modal.Body>
+            <p>
+              Möchten Sie das Protokoll{" "}
+              <strong>{meeting.protocolOriginalName}</strong> wirklich löschen?
+            </p>
+            <p className="mb-0">
+              Die hochgeladene Datei wird endgültig gelöscht. Auch die
+              Genehmigung und die Korrekturen / Präzisierungen werden
+              zurückgesetzt.
+            </p>
+          </Modal.Body>
+          <Modal.Footer>
+            <Button variant="danger" onClick={handleDelete} disabled={deleting}>
+              Endgültig löschen
+            </Button>
+            <Button
+              variant="outline-secondary"
+              onClick={() => setShowDelete(false)}
+            >
+              Abbrechen
+            </Button>
+          </Modal.Footer>
+        </Modal>
       </Card>
     );
   }

@@ -8,6 +8,7 @@ import {
   deleteMeeting,
   uploadMeetingProtocol,
   downloadMeetingProtocol,
+  deleteMeetingProtocol,
 } from "../controllers/meetingsController.js";
 import { validateObjectId } from "../middleware/validateObjectId.js";
 import { uploadProtocolPdf } from "../middleware/upload.js";
@@ -61,5 +62,8 @@ router.get(
   validateObjectId,
   downloadMeetingProtocol,
 );
+
+// DELETE meeting protocol PDF
+router.delete("/:id/protocol", validateObjectId, deleteMeetingProtocol);
 
 export default router;

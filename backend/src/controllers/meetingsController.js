@@ -272,6 +272,43 @@ export async function downloadMeetingProtocol(req, res) {
   }
 }
 
+// DELETE meeting protocol PDF
+// Wie beim Ersetzen der Datei gelten Genehmigung und Korrekturen nur für das
+// hochgeladene Dokument und werden deshalb mit zurückgesetzt.
+export async function deleteMeetingProtocol(req, res) {
+  try {
+    const meeting = await Meeting.findById(req.params.id);
+
+    if (!meeting) {
+      return res.status(404).json({
+        message: "Meeting not found",
+      });
+    }
+
+    if (!meeting.protocolFileName) {
+      return res.status(404).json({
+        message: "No protocol uploaded for this meeting",
+      });
+    }
+
+    removeProtocolFile(meeting.protocolFileName);
+
+    meeting.protocolFileName = undefined;
+    meeting.protocolOriginalName = undefined;
+    meeting.protocolUploadedAt = undefined;
+    meeting.protocolApproved = false;
+    meeting.protocolCorrections = "";
+
+    await meeting.save();
+
+    notifyChange("meeting", "updated", meeting._id);
+    res.status(200).json(meeting);
+  } catch (error) {
+    console.error("Error in deleteMeetingProtocol controller", error);
+    handleError(res, error);
+  }
+}
+
 // DELETE meeting
 export async function deleteMeeting(req, res) {
   try {
