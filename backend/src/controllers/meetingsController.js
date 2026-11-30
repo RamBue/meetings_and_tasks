@@ -129,6 +129,18 @@ export async function updateMeeting(req, res) {
   try {
     const updates = pick(req.body, MEETING_UPDATE_FIELDS);
 
+    // Die Validierung im Schema greift bei Updates nicht, darum hier prüfen:
+    // der Titel darf beim Ändern nicht zu kurz oder leer werden
+    if (
+      "title" in updates &&
+      (typeof updates.title !== "string" || updates.title.trim().length < 3)
+    ) {
+      return res.status(400).json({
+        message: "Validation failed",
+        errors: [{ field: "title", code: "too_short", min: 3 }],
+      });
+    }
+
     // Beim Verschieben muss das Ende nach dem Beginn liegen (die Validierung
     // im Schema greift bei Updates nicht)
     if (updates.startsAt || updates.endsAt) {

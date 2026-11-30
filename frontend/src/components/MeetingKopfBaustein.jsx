@@ -25,6 +25,30 @@ function toDateTimeLocal(date) {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 
+// Stiftsymbol: macht den Titel bzw. den Ort im Bearbeiten-Modus änderbar
+function PencilButton({ label, onClick }) {
+  return (
+    <button
+      type="button"
+      className="btn btn-link text-white p-0 ms-2 align-baseline"
+      aria-label={label}
+      title={label}
+      onClick={onClick}
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="18"
+        height="18"
+        viewBox="0 0 16 16"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325" />
+      </svg>
+    </button>
+  );
+}
+
 function MeetingKopfBaustein({ meeting, agendaItemCount, onSaved }) {
   const navigate = useNavigate();
 
@@ -35,8 +59,16 @@ function MeetingKopfBaustein({ meeting, agendaItemCount, onSaved }) {
 
   const [startsAt, setStartsAt] = useState("");
   const [endsAt, setEndsAt] = useState("");
+  const [title, setTitle] = useState("");
+  const [location, setLocation] = useState("");
+  const [editTitle, setEditTitle] = useState(false);
+  const [editLocation, setEditLocation] = useState(false);
 
   const handleEdit = () => {
+    setTitle(meeting.title || "");
+    setLocation(meeting.location || "");
+    setEditTitle(false);
+    setEditLocation(false);
     setStartsAt(toDateTimeLocal(meeting.startsAt));
     setEndsAt(toDateTimeLocal(meeting.endsAt));
     setError("");
@@ -45,6 +77,8 @@ function MeetingKopfBaustein({ meeting, agendaItemCount, onSaved }) {
 
   const handleCancel = () => {
     setError("");
+    setEditTitle(false);
+    setEditLocation(false);
     setIsEditing(false);
   };
 
@@ -63,6 +97,12 @@ function MeetingKopfBaustein({ meeting, agendaItemCount, onSaved }) {
     e.preventDefault();
     setError("");
 
+    if (title.trim().length < 3) {
+      setError("Der Titel muss mindestens 3 Zeichen lang sein");
+      setEditTitle(true);
+      return;
+    }
+
     if (new Date(endsAt) <= new Date(startsAt)) {
       setError("Das Ende muss nach dem Beginn liegen");
       return;
@@ -72,14 +112,18 @@ function MeetingKopfBaustein({ meeting, agendaItemCount, onSaved }) {
 
     try {
       await updateMeeting(meeting._id, {
+        title: title.trim(),
+        location: location.trim(),
         startsAt: new Date(startsAt).toISOString(),
         endsAt: new Date(endsAt).toISOString(),
       });
+      setEditTitle(false);
+      setEditLocation(false);
       setIsEditing(false);
       onSaved();
     } catch (err) {
       console.error(err);
-      setError(errorMessage(err, "Meeting konnte nicht verschoben werden"));
+      setError(errorMessage(err, "Meeting konnte nicht gespeichert werden"));
     } finally {
       setSaving(false);
     }
@@ -102,8 +146,31 @@ function MeetingKopfBaustein({ meeting, agendaItemCount, onSaved }) {
   return (
     <>
       <div className="d-flex justify-content-between align-items-start">
-        <div>
-          <h2>{meeting.title}</h2>
+        <div className="flex-grow-1 me-3">
+          {isEditing && editTitle ? (
+            <Form.Control
+              type="text"
+              size="lg"
+              className="mb-1"
+              aria-label="Titel"
+              placeholder="Titel eingeben"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              minLength={3}
+              required
+              autoFocus
+            />
+          ) : (
+            <h2>
+              {isEditing ? title : meeting.title}
+              {isEditing && (
+                <PencilButton
+                  label="Titel bearbeiten"
+                  onClick={() => setEditTitle(true)}
+                />
+              )}
+            </h2>
+          )}
 
           {!isEditing && (
             <p className="text-white mb-1">
@@ -112,9 +179,26 @@ function MeetingKopfBaustein({ meeting, agendaItemCount, onSaved }) {
             </p>
           )}
 
-          <p className="text-white mb-0">
-            {meeting.location || "Kein Ort erfasst"}
-          </p>
+          {isEditing && editLocation ? (
+            <Form.Control
+              type="text"
+              aria-label="Ort"
+              placeholder="Ort eingeben"
+              value={location}
+              onChange={(e) => setLocation(e.target.value)}
+              autoFocus
+            />
+          ) : (
+            <p className="text-white mb-0">
+              {(isEditing ? location : meeting.location) || "Kein Ort erfasst"}
+              {isEditing && (
+                <PencilButton
+                  label="Ort bearbeiten"
+                  onClick={() => setEditLocation(true)}
+                />
+              )}
+            </p>
+          )}
         </div>
 
         {!isEditing && (
@@ -159,8 +243,9 @@ function MeetingKopfBaustein({ meeting, agendaItemCount, onSaved }) {
           </Row>
 
           <small className="text-white d-block mb-3">
-            Die Dauer bleibt gleich, wenn Sie nur den Beginn ändern. Die
-            fälligen Pendenzen richten sich nach dem neuen Datum.
+            Titel und Ort ändern Sie über das Stiftsymbol. Die Dauer bleibt
+            gleich, wenn Sie nur den Beginn ändern. Die fälligen Pendenzen
+            richten sich nach dem neuen Datum.
           </small>
 
           {error && (
