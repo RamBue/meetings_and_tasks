@@ -60,8 +60,7 @@ function AnstehendeMeetingsBaustein({ currentMeetingId }) {
           Anstehende Meetings
         </h4>
         <p className="text-muted mb-4">
-          Übersicht aller kommenden Meetings. Sie gehört nicht zum Meeting
-          oben.
+          Übersicht kommende Meetings.
         </p>
 
         {error && (
