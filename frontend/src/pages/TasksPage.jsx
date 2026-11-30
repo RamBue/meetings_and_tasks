@@ -1,12 +1,15 @@
 import { useCallback, useEffect, useState } from "react";
 import TasksTable from "../components/Table";
 import { Container, Row, Col, Form, Alert, Button } from "react-bootstrap";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { API_BASE_URL } from "../config/api";
 import { useDataChanged } from "../hooks/useDataChanged";
 import { exportTasksPdf } from "../utils/exportTasksPdf";
 import { apiFetch } from "../services/apiFetch";
 import { apiError, errorMessage } from "../services/apiError";
+
+// So lange bleibt die Erfolgsmeldung sichtbar (in Millisekunden)
+const MESSAGE_DURATION = 5000;
 
 const TasksPage = () => {
   const [tasks, setTasks] = useState([]);
@@ -15,6 +18,23 @@ const TasksPage = () => {
   const [statusFilter, setStatusFilter] = useState("open");
   const [userFilter, setUserFilter] = useState("");
   const location = useLocation();
+  const navigate = useNavigate();
+
+  // Erfolgsmeldung des Formulars (z.B. "Task erfolgreich aktualisiert")
+  const [message, setMessage] = useState(location.state?.message || "");
+
+  // Blendet die Meldung nach ein paar Sekunden aus. Sie wird auch aus dem
+  // Verlauf entfernt, damit sie beim Neuladen der Seite nicht wieder erscheint.
+  useEffect(() => {
+    if (!message) return undefined;
+
+    const timer = setTimeout(() => {
+      setMessage("");
+      navigate(location.pathname, { replace: true, state: null });
+    }, MESSAGE_DURATION);
+
+    return () => clearTimeout(timer);
+  }, [message, navigate, location.pathname]);
 
   const [reloadKey, setReloadKey] = useState(0);
 
@@ -97,12 +117,12 @@ const TasksPage = () => {
   return (
     <Container>
       <h1 className="page-title h2">Pendenzenübersicht</h1>
-      {location.state?.message && (
+      {message && (
         <Alert
           variant="success"
           style={{ padding: "4px 12px", fontSize: "0.875rem" }}
         >
-          {location.state.message}
+          {message}
         </Alert>
       )}
       {loadError && (
