@@ -8,9 +8,9 @@ import { useAuth } from "../auth/useAuth";
 
 const ERROR_MESSAGES = {
   invalid: "Benutzername oder Passwort stimmt nicht.",
-  "rate-limit": "Zu viele Versuche. Bitte warten Sie einige Minuten.",
+  "rate-limit": "Zu viele Versuche. Bitte warte einige Minuten.",
   "not-configured": "Die Anmeldung ist noch nicht eingerichtet.",
-  failed: "Der Server ist nicht erreichbar. Bitte versuchen Sie es später erneut.",
+  failed: "Der Server ist nicht erreichbar. Bitte versuche es später erneut.",
 };
 
 function LoginPage() {

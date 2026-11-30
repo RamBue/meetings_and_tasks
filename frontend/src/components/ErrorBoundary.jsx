@@ -24,9 +24,9 @@ class ErrorBoundary extends Component {
       <Container className="page-top" style={{ maxWidth: "560px" }}>
         <h1 className="h3">Etwas ist schiefgelaufen</h1>
         <p>
-          Die Seite konnte nicht angezeigt werden. Ihre Daten sind nicht
-          betroffen. Bitte laden Sie die Seite neu. Falls der Fehler bleibt,
-          melden Sie sich beim Support.
+          Die Seite konnte nicht angezeigt werden. Deine Daten sind nicht
+          betroffen. Bitte lade die Seite neu. Falls der Fehler bleibt,
+          melde dich beim Support.
         </p>
         <div className="d-flex gap-2">
           <Button variant="dark" onClick={() => window.location.reload()}>

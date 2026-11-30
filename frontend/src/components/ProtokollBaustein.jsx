@@ -197,7 +197,7 @@ function ProtokollBaustein({ meeting, onSaved }) {
           </Modal.Header>
           <Modal.Body>
             <p>
-              Möchten Sie das Protokoll{" "}
+              Möchtest du das Protokoll{" "}
               <strong>{meeting.protocolOriginalName}</strong> wirklich löschen?
             </p>
             <p className="mb-0">

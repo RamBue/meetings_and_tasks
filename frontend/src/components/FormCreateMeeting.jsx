@@ -20,7 +20,6 @@ function FormCreateMeeting() {
 
   const [category, setCategory] = useState("");
   const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
   const [location, setLocation] = useState("");
   const [startsAt, setStartsAt] = useState("");
   const [endsAt, setEndsAt] = useState("");
@@ -65,7 +64,6 @@ function FormCreateMeeting() {
     const meeting = {
       category,
       title,
-      description,
       location,
       // datetime-local liefert keine Zeitzone, daher hier in ISO (UTC) umwandeln
       startsAt: new Date(startsAt).toISOString(),
@@ -164,20 +162,6 @@ function FormCreateMeeting() {
                 placeholder="Ort eingeben"
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
-              />
-            </Form.Group>
-          </Col>
-
-          {/* Beschreibung */}
-          <Col md={12}>
-            <Form.Group className="mb-3">
-              <Form.Label>Beschreibung</Form.Label>
-              <Form.Control
-                as="textarea"
-                rows={4}
-                placeholder="Beschreibung eingeben"
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
               />
             </Form.Group>
           </Col>

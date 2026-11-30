@@ -16,10 +16,6 @@ const meetingSchema = new mongoose.Schema(
       required: true,
     },
 
-    description: {
-      type: String,
-    },
-
     location: {
       type: String,
       trim: true,

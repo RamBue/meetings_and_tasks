@@ -40,21 +40,21 @@ const CODE_TEXT = {
 const CODE_MESSAGES = {
   not_pdf: "Es sind nur PDF-Dateien erlaubt.",
   file_too_large: "Die Datei ist zu gross (höchstens 20 MB).",
-  no_file: "Bitte wählen Sie eine PDF-Datei aus.",
+  no_file: "Bitte wähle eine PDF-Datei aus.",
 };
 
 function describeStatus(status) {
   if (status === 400) return "Die Angaben sind ungültig.";
-  if (status === 401) return "Bitte melden Sie sich erneut an.";
+  if (status === 401) return "Bitte melde dich erneut an.";
   if (status === 403) return "Dafür fehlt die Berechtigung.";
   if (status === 404) {
     return "Der Eintrag wurde nicht gefunden. Vielleicht wurde er inzwischen gelöscht.";
   }
   if (status === 409) return "Der Eintrag wurde inzwischen geändert.";
   if (status === 413) return "Die Eingabe ist zu gross.";
-  if (status === 429) return "Zu viele Anfragen. Bitte warten Sie einen Moment.";
+  if (status === 429) return "Zu viele Anfragen. Bitte warte einen Moment.";
   if (status >= 500) {
-    return "Der Server hat ein Problem. Bitte versuchen Sie es später erneut.";
+    return "Der Server hat ein Problem. Bitte versuche es später erneut.";
   }
   return null;
 }
@@ -81,7 +81,7 @@ export class ApiError extends Error {
 export function networkError() {
   return new ApiError(
     "",
-    "Der Server ist nicht erreichbar. Nach längerer Pause braucht er bis zu 30 Sekunden zum Aufwachen. Bitte prüfen Sie die Verbindung und versuchen Sie es erneut.",
+    "Der Server ist nicht erreichbar. Nach längerer Pause braucht er bis zu 30 Sekunden zum Aufwachen. Bitte prüfe die Verbindung und versuche es erneut.",
   );
 }
 

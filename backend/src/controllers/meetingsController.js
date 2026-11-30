@@ -14,7 +14,6 @@ import { handleError } from "../utils/errors.js";
 const MEETING_CREATE_FIELDS = [
   "title",
   "category",
-  "description",
   "location",
   "startsAt",
   "endsAt",

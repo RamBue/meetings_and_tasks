@@ -243,8 +243,8 @@ function MeetingKopfBaustein({ meeting, agendaItemCount, onSaved }) {
           </Row>
 
           <small className="text-white d-block mb-3">
-            Titel und Ort ändern Sie über das Stiftsymbol. Die Dauer bleibt
-            gleich, wenn Sie nur den Beginn ändern. Die fälligen Pendenzen
+            Titel und Ort änderst du über das Stiftsymbol. Die Dauer bleibt
+            gleich, wenn du nur den Beginn änderst. Die fälligen Pendenzen
             richten sich nach dem neuen Datum.
           </small>
 
@@ -288,7 +288,7 @@ function MeetingKopfBaustein({ meeting, agendaItemCount, onSaved }) {
         </Modal.Header>
         <Modal.Body>
           <p>
-            Möchten Sie das Meeting <strong>{meeting.title}</strong> wirklich
+            Möchtest du das Meeting <strong>{meeting.title}</strong> wirklich
             löschen?
           </p>
           <p className="mb-0">
