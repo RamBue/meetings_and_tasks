@@ -2,6 +2,10 @@ import { useState } from "react";
 import Table from "react-bootstrap/Table";
 import Container from "react-bootstrap/Container";
 import Form from "react-bootstrap/Form";
+import Card from "react-bootstrap/Card";
+import Row from "react-bootstrap/Row";
+import Col from "react-bootstrap/Col";
+import Button from "react-bootstrap/Button";
 import { FaEdit } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import { API_BASE_URL } from "../config/api";
@@ -50,7 +54,69 @@ function TasksTable({ tasks, loadTasks }) {
           {error}
         </div>
       )}
-      <Table striped bordered hover size="sm">
+      {/* Schmale Fenster: jede Pendenz als Karte, die Felder untereinander */}
+      <Row xs={1} md={2} className="g-3 d-lg-none">
+        {tasks.map((task) => {
+          const isDone = task.status === "done";
+
+          return (
+            <Col key={task._id}>
+              <Card className="h-100">
+                <Card.Body>
+                  <div className="d-flex justify-content-between align-items-start gap-3 mb-2">
+                    <h5
+                      className={`mb-0 ${isDone ? "text-decoration-line-through" : ""}`}
+                    >
+                      {task.title}
+                    </h5>
+                    <Form.Check
+                      type="checkbox"
+                      id={`task-done-${task._id}`}
+                      label="Erledigt"
+                      checked={isDone}
+                      onChange={() => toggleTaskStatus(task)}
+                      className="check-accent flex-shrink-0"
+                    />
+                  </div>
+
+                  <dl
+                    className={`task-card-fields mb-3 ${isDone ? "text-decoration-line-through" : ""}`}
+                  >
+                    <dt>Kategorie</dt>
+                    <dd>{task.category}</dd>
+
+                    <dt>Verantwortlich</dt>
+                    <dd>{task.assignedUser}</dd>
+
+                    <dt>Fällig am</dt>
+                    <dd>{new Date(task.dueDate).toLocaleDateString("de-CH")}</dd>
+
+                    <dt>Erstellt am</dt>
+                    <dd>{new Date(task.createdAt).toLocaleDateString("de-CH")}</dd>
+
+                    {task.description && (
+                      <>
+                        <dt>Beschreibung</dt>
+                        <dd>{task.description}</dd>
+                      </>
+                    )}
+                  </dl>
+
+                  <Button
+                    variant="outline-secondary"
+                    size="sm"
+                    onClick={() => handleEdit(task)}
+                  >
+                    <FaEdit className="me-1" /> Bearbeiten
+                  </Button>
+                </Card.Body>
+              </Card>
+            </Col>
+          );
+        })}
+      </Row>
+
+      <Table striped bordered hover size="sm" className="d-none d-lg-table">
         <thead>
           <tr>
             <th>#</th>
@@ -61,7 +127,7 @@ function TasksTable({ tasks, loadTasks }) {
             <th>Verantwortlich</th>
             <th>Fällig am</th>
             <th className="text-center">Bearbeiten</th>
-            <th>Erledigt</th>
+            <th className="text-center">Erledigt</th>
           </tr>
         </thead>
         <tbody>
@@ -88,12 +154,13 @@ function TasksTable({ tasks, loadTasks }) {
                   onClick={() => handleEdit(task)}
                 />
               </td>
-              <td>
+              <td className="text-center align-middle">
                 <Form.Check
                   type="checkbox"
                   checked={task.status === "done"}
                   onChange={() => toggleTaskStatus(task)}
-                  className="check-accent"
+                  className="check-accent check-center"
+                  aria-label="Erledigt"
                 />
               </td>
             </tr>
