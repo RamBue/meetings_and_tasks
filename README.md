@@ -2,7 +2,7 @@
 
 Webanwendung zum Verwalten von Meetings und Pendenzen. Entstanden als Abschlussarbeit zum Webengineer NDK HF (IBAW).
 
-Heute werden Einladungen, Traktandenlisten, Protokolle und Pendenzenlisten in Word-Dokumenten geführt. Das Sitzungs-Cockpit ersetzt das durch eine zentrale Anwendung. Der Schwerpunkt liegt auf der Verwaltung der Pendenzen: planen, überwachen und verschieben mit wenig Aufwand.
+Heute werden Einladungen, Traktandenlisten, Protokolle und Pendenzenlisten in Word- und Excel-Dokumenten geführt. Das Sitzungs-Cockpit ersetzt das durch eine zentrale Anwendung. Der Schwerpunkt liegt auf der Verwaltung der Pendenzen: planen, überwachen und verschieben mit wenig Aufwand.
 
 ## Funktionsumfang
 
