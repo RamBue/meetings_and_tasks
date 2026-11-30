@@ -93,7 +93,7 @@ function ProtokollBaustein({ meeting, onSaved }) {
       <Card className="mb-4">
         <Card.Body>
           <div className="d-flex justify-content-between align-items-start mb-3">
-            <h4 className="mb-0">Protokoll</h4>
+            <h4 className="mb-0">Protokoll des letzten Meetings</h4>
             <Button
               variant="light"
               className="btn-soft"
@@ -158,7 +158,7 @@ function ProtokollBaustein({ meeting, onSaved }) {
   return (
     <Card className="mb-4">
       <Card.Body>
-        <h4 className="mb-3">Protokoll</h4>
+        <h4 className="mb-3">Protokoll des letzten Meetings</h4>
 
         <Form onSubmit={handleSave}>
           <Form.Group className="mb-3">

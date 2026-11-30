@@ -317,7 +317,7 @@ export async function exportMeetingPdf({
 
     const cells = [
       ["Leitung", meeting.chair?.name || "–"],
-      ["Bereichsleitung", names(meeting.businessUnitLeads)],
+      ["Teilnehmende", names(meeting.businessUnitLeads)],
       ...(isMinutes ? [["Entschuldigt", names(meeting.excusedUsers)]] : []),
       ["Gäste", meeting.guests || "–"],
       ["Protokoll", meeting.minutesBy?.name || "–"],

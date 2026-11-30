@@ -91,7 +91,7 @@ function MeetingRollenBaustein({ meeting, onSaved }) {
             <strong>Leitung:</strong> {meeting.chair?.name || "–"}
           </Col>
           <Col md={6}>
-            <strong>Bereichsleitung:</strong>{" "}
+            <strong>Teilnehmende:</strong>{" "}
             {names(meeting.businessUnitLeads)}
           </Col>
           <Col md={6}>
@@ -150,7 +150,7 @@ function MeetingRollenBaustein({ meeting, onSaved }) {
 
           <Col md={6}>
             <Form.Group className="mb-3">
-              <Form.Label>Bereichsleitung</Form.Label>
+              <Form.Label>Teilnehmende</Form.Label>
               <MultiUserSelect
                 idPrefix="bl"
                 users={users}

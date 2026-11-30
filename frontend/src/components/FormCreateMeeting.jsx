@@ -46,7 +46,7 @@ function FormCreateMeeting() {
       .catch((err) => console.error(err));
   }, []);
 
-  // Benutzer für Leitung, Bereichsleitung, Entschuldigt und Protokoll laden
+  // Benutzer für Leitung, Teilnehmende, Entschuldigt und Protokoll laden
   useEffect(() => {
     getUsers()
       .then(setUsers)
@@ -218,10 +218,10 @@ function FormCreateMeeting() {
             </Form.Group>
           </Col>
 
-          {/* Bereichsleitung */}
+          {/* Teilnehmende */}
           <Col md={6}>
             <Form.Group className="mb-3">
-              <Form.Label>Bereichsleitung</Form.Label>
+              <Form.Label>Teilnehmende</Form.Label>
               <MultiUserSelect
                 idPrefix="new-bl"
                 users={users}

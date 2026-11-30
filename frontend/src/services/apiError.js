@@ -12,7 +12,7 @@ const FIELD_LABELS = {
   endsAt: "Ende",
   location: "Ort",
   chair: "Leitung",
-  businessUnitLeads: "Bereichsleitung",
+  businessUnitLeads: "Teilnehmende",
   excusedUsers: "Entschuldigt",
   minutesBy: "Protokoll",
   guests: "Gäste",
