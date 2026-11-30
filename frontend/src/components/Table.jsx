@@ -88,10 +88,10 @@ function TasksTable({ tasks, loadTasks }) {
                     <dt>Verantwortlich</dt>
                     <dd>{task.assignedUser}</dd>
 
-                    <dt>Fällig am</dt>
+                    <dt>Fällig</dt>
                     <dd>{new Date(task.dueDate).toLocaleDateString("de-CH")}</dd>
 
-                    <dt>Erstellt am</dt>
+                    <dt>Erstellt</dt>
                     <dd>{new Date(task.createdAt).toLocaleDateString("de-CH")}</dd>
 
                     {task.description && (
@@ -120,12 +120,12 @@ function TasksTable({ tasks, loadTasks }) {
         <thead>
           <tr>
             <th>#</th>
-            <th>Erstellt am</th>
+            <th>Erstellt</th>
             <th>Kategorie</th>
             <th>Titel</th>
             <th>Beschreibung</th>
             <th>Verantwortlich</th>
-            <th>Fällig am</th>
+            <th>Fällig</th>
             <th className="text-center">Bearbeiten</th>
             <th className="text-center">Erledigt</th>
           </tr>

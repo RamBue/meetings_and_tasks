@@ -34,7 +34,7 @@ export function exportTasksPdf(tasks, filterText = "") {
         "Titel",
         "Beschreibung",
         "Verantwortlich",
-        "Fällig am",
+        "Fällig",
         "Status",
       ],
     ],
