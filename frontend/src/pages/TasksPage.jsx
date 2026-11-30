@@ -20,7 +20,7 @@ const TasksPage = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
-  // Erfolgsmeldung des Formulars (z.B. "Task erfolgreich aktualisiert")
+  // Erfolgsmeldung des Formulars (z.B. "Pendenz erfolgreich aktualisiert")
   const [message, setMessage] = useState(location.state?.message || "");
 
   // Blendet die Meldung nach ein paar Sekunden aus. Sie wird auch aus dem

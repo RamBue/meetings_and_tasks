@@ -35,7 +35,7 @@ function FormCreateTask() {
       });
   }, []);
 
-  // Task laden, falls Bearbeitungsmodus
+  // Pendenz laden, falls Bearbeitungsmodus
   useEffect(() => {
     if (!id) return;
 
@@ -102,8 +102,8 @@ function FormCreateTask() {
       navigate("/tasks", {
         state: {
           message: id
-            ? "Task erfolgreich aktualisiert"
-            : "Task erfolgreich erstellt",
+            ? "Pendenz erfolgreich aktualisiert"
+            : "Pendenz erfolgreich erstellt",
         },
       });
 
@@ -193,7 +193,7 @@ function FormCreateTask() {
 
         <div className="d-flex gap-2">
           <Button variant="success" className="btn-accent" type="submit">
-            {id ? "Task aktualisieren" : "Task erstellen"}
+            {id ? "Pendenz aktualisieren" : "Pendenz erstellen"}
           </Button>
           <Button
             variant="outline-secondary"
