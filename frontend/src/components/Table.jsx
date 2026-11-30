@@ -147,19 +147,20 @@ function TasksTable({ tasks, loadTasks }) {
               <td>{task.description}</td>
               <td>{task.assignedUser}</td>
               <td>{new Date(task.dueDate).toLocaleDateString("de-CH")}</td>
-              <td className="text-center align-middle">
+              {/* Oben ausgerichtet (auf Höhe der ersten Textzeile), waagrecht zentriert */}
+              <td className="text-center align-top">
                 <FaEdit
-                  className="d-block mx-auto"
+                  className="d-block mx-auto mt-1"
                   style={{ cursor: "pointer" }}
                   onClick={() => handleEdit(task)}
                 />
               </td>
-              <td className="text-center align-middle">
+              <td className="text-center align-top">
                 <Form.Check
                   type="checkbox"
                   checked={task.status === "done"}
                   onChange={() => toggleTaskStatus(task)}
-                  className="check-accent check-center"
+                  className="check-accent check-center mt-1"
                   aria-label="Erledigt"
                 />
               </td>

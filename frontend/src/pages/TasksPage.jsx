@@ -9,7 +9,7 @@ import { apiFetch } from "../services/apiFetch";
 import { apiError, errorMessage } from "../services/apiError";
 
 // So lange bleibt die Erfolgsmeldung sichtbar (in Millisekunden)
-const MESSAGE_DURATION = 5000;
+const MESSAGE_DURATION = 3000;
 
 const TasksPage = () => {
   const [tasks, setTasks] = useState([]);
@@ -57,7 +57,10 @@ const TasksPage = () => {
     apiFetch(`${API_BASE_URL}/api/tasks?${params.toString()}`)
       .then(async (response) => {
         if (!response.ok) {
-          throw await apiError(response, "Pendenzen konnten nicht geladen werden");
+          throw await apiError(
+            response,
+            "Pendenzen konnten nicht geladen werden",
+          );
         }
         return response.json();
       })
@@ -69,7 +72,9 @@ const TasksPage = () => {
       .catch((error) => {
         console.error(error);
         if (!cancelled) {
-          setLoadError(errorMessage(error, "Pendenzen konnten nicht geladen werden"));
+          setLoadError(
+            errorMessage(error, "Pendenzen konnten nicht geladen werden"),
+          );
         }
       });
 
@@ -86,7 +91,10 @@ const TasksPage = () => {
     apiFetch(`${API_BASE_URL}/api/tasks`)
       .then(async (response) => {
         if (!response.ok) {
-          throw await apiError(response, "Verantwortliche konnten nicht geladen werden");
+          throw await apiError(
+            response,
+            "Verantwortliche konnten nicht geladen werden",
+          );
         }
         return response.json();
       })
@@ -126,7 +134,10 @@ const TasksPage = () => {
         </Alert>
       )}
       {loadError && (
-        <Alert variant="danger" style={{ padding: "4px 12px", fontSize: "0.875rem" }}>
+        <Alert
+          variant="danger"
+          style={{ padding: "4px 12px", fontSize: "0.875rem" }}
+        >
           {loadError}
         </Alert>
       )}
