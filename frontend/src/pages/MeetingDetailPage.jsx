@@ -13,6 +13,7 @@ import MeetingRollenBaustein from "../components/MeetingRollenBaustein";
 import MeetingKopfBaustein from "../components/MeetingKopfBaustein";
 import ProtokollBaustein from "../components/ProtokollBaustein";
 import TraktandumBaustein from "../components/TraktandumBaustein";
+import AnstehendeMeetingsBaustein from "../components/AnstehendeMeetingsBaustein";
 
 function MeetingDetailPage() {
   const { id } = useParams();
@@ -89,6 +90,7 @@ function MeetingDetailPage() {
     CATEGORIES.find((c) => c.value === meeting.category)?.color || "#6c757d";
 
   return (
+    <>
     <Container className="page-top">
       <div className="d-flex justify-content-between align-items-center">
         <Link to="/">&larr; Zurück zur Übersicht</Link>
@@ -179,6 +181,9 @@ function MeetingDetailPage() {
         </Card.Body>
       </Card>
     </Container>
+
+    <AnstehendeMeetingsBaustein currentMeetingId={meeting._id} />
+    </>
   );
 }
 

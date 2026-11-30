@@ -110,6 +110,15 @@ div.card {
   margin-top: 2rem;
 }
 
+/* Anstehende Meetings am Ende der Meeting-Details: eigener Hintergrund über die ganze Breite, damit klar ist, dass der Bereich nicht zum Meeting gehört. Der negative Abstand unten lässt das Band bis zum Footer reichen (.app-main hat unten 2rem Abstand). */
+.upcoming-band {
+  margin-top: 3rem;
+  margin-bottom: -2rem;
+  padding: 2rem 0 4rem;
+  background-color: #dfe5ec;
+  border-top: 3px solid #adb5bd;
+}
+
 /* Seitenüberschriften: fett, mit Abstand zur Navigationsleiste.
    Die Grösse kommt von der Bootstrap-Klasse .h2, die Selektoren mit Element schlagen das später geladene Bootstrap. */
 h1.page-title,

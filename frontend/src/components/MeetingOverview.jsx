@@ -6,7 +6,7 @@ import { Link } from "react-router";
 import Badge from "react-bootstrap/Badge";
 import { CATEGORIES } from "../config/categories";
 
-function MeetingOverview({ meetings }) {
+function MeetingOverview({ meetings, emptyText = "Keine Meetings vorhanden." }) {
   const categoryColors = Object.fromEntries(
     CATEGORIES.map((c) => [c.value, c.color]),
   );
@@ -14,7 +14,7 @@ function MeetingOverview({ meetings }) {
   if (!meetings || meetings.length === 0) {
     return (
       <div className="text-center mt-4">
-        <p>Keine Meetings vorhanden.</p>
+        <p>{emptyText}</p>
       </div>
     );
   }
