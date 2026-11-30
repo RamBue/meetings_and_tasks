@@ -125,6 +125,22 @@ h2.page-title {
   border-bottom: 3px solid #a7c947;
 }
 
+/* Aufgeklapptes Menü in schmalen Fenstern: Trennlinie zum Logo, die Links grösser und dunkel, damit sie nicht untergehen */
+@media (max-width: 991.98px) {
+  .app-navbar .navbar-collapse {
+    margin-top: 0.75rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid #dee2e6;
+  }
+
+  .app-navbar .nav-link {
+    padding: 0.6rem 0;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #101525;
+  }
+}
+
 /* Dezente Buttons für Bearbeiten & Co. (doppelte Klasse, damit sie Bootstrap schlagen, das danach geladen wird) */
 
 /* Helle Füllung: aktiver Button, der nicht dominiert */

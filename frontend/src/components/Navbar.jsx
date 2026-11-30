@@ -1,3 +1,4 @@
+import { useState } from "react";
 import Button from "react-bootstrap/Button";
 import Container from "react-bootstrap/Container";
 import Nav from "react-bootstrap/Nav";
@@ -12,6 +13,7 @@ import { useAuth } from "../auth/useAuth";
 function MyNavbar() {
   const { isAuthenticated, logout } = useAuth();
   const navigate = useNavigate();
+  const [expanded, setExpanded] = useState(false);
 
   const handleLogout = () => {
     logout();
@@ -19,7 +21,12 @@ function MyNavbar() {
   };
 
   return (
-    <Navbar expand="lg" className="app-navbar">
+    <Navbar
+      expand="lg"
+      className="app-navbar"
+      expanded={expanded}
+      onToggle={setExpanded}
+    >
       <Container>
         <Navbar.Brand
           as={Link}
@@ -33,8 +40,13 @@ function MyNavbar() {
           <>
             <Navbar.Toggle aria-controls="basic-navbar-nav" />
 
-            <Navbar.Collapse id="basic-navbar-nav">
-              <Nav className="ms-auto align-items-center">
+            {/* Ein Klick auf einen Link oder Button klappt das Menü in schmalen Fenstern wieder zu */}
+            <Navbar.Collapse
+              id="basic-navbar-nav"
+              onClick={() => setExpanded(false)}
+            >
+              {/* Schmale Fenster: Links linksbündig, Buttons untereinander in voller Breite */}
+              <Nav className="ms-lg-auto align-items-lg-center pb-2 pb-lg-0">
                 <Nav.Link as={Link} to="/tasks">
                   Pendenzen
                 </Nav.Link>
@@ -42,7 +54,7 @@ function MyNavbar() {
                   Meetings
                 </Nav.Link>
 
-                <div className="ms-3 d-flex gap-2">
+                <div className="ms-lg-3 mt-2 mt-lg-0 d-flex flex-column flex-lg-row gap-2">
                   <ActiveButton text="Neue Pendenz" to="/createTask" />
 
                   <ActiveButton
@@ -54,7 +66,7 @@ function MyNavbar() {
 
                 <Button
                   variant="light"
-                  className="btn-soft ms-3"
+                  className="btn-soft ms-lg-3 mt-3 mt-lg-0"
                   onClick={handleLogout}
                 >
                   Abmelden

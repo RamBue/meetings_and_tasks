@@ -111,7 +111,7 @@ const TasksPage = () => {
         </Alert>
       )}
       <Row className="mb-3">
-        <Col md={4}>
+        <Col md={4} className="mb-2 mb-md-0">
           <Form.Select
             value={userFilter}
             onChange={(e) => setUserFilter(e.target.value)}
@@ -125,7 +125,7 @@ const TasksPage = () => {
           </Form.Select>
         </Col>
 
-        <Col md={4}>
+        <Col md={4} className="mb-2 mb-md-0">
           <Form.Select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
