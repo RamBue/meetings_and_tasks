@@ -260,9 +260,19 @@ function FormCreateMeeting() {
 
         {error && <div className="text-danger mb-3">{error}</div>}
 
-        <Button variant="primary" type="submit" disabled={saving}>
-          Meeting erstellen
-        </Button>
+        <div className="d-flex gap-2">
+          <Button variant="primary" type="submit" disabled={saving}>
+            Meeting erstellen
+          </Button>
+          <Button
+            variant="outline-secondary"
+            type="button"
+            onClick={() => navigate("/")}
+            disabled={saving}
+          >
+            Abbrechen
+          </Button>
+        </div>
       </Form>
     </Container>
   );

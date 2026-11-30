@@ -191,9 +191,18 @@ function FormCreateTask() {
           </div>
         )}
 
-        <Button variant="success" className="btn-accent" type="submit">
-          {id ? "Task aktualisieren" : "Task erstellen"}
-        </Button>
+        <div className="d-flex gap-2">
+          <Button variant="success" className="btn-accent" type="submit">
+            {id ? "Task aktualisieren" : "Task erstellen"}
+          </Button>
+          <Button
+            variant="outline-secondary"
+            type="button"
+            onClick={() => navigate("/tasks")}
+          >
+            Abbrechen
+          </Button>
+        </div>
       </Form>
     </Container>
   );
