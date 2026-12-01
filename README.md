@@ -203,7 +203,7 @@ Meeting ──< AgendaItem (Traktandum) ──< Decision (Entscheid)
 - **Traktandum verschieben:** Im Bearbeiten-Formular eines Traktandums steht das Meeting-Datum. Ein anderes Datum verschiebt das Traktandum in das Meeting, das an diesem Tag stattfindet. Gibt es an dem Tag kein Meeting, erscheint eine Meldung. Bei mehreren Meetings am selben Tag gilt dasjenige mit derselben Kategorie, sonst bleibt die Zuordnung offen.
 - **Traktandum löschen:** Mit dem Knopf «Löschen» beim Traktandum, nach einer Rückfrage.
 - **Sperre:** Verschieben und Löschen sind nur möglich, solange das Traktandum keinen Entscheid, keine Information und keine Pendenz enthält, denn dann hat das Meeting noch nicht stattgefunden. Das Backend erzwingt das (`409 Conflict`), das Frontend deaktiviert den Knopf und das Datumsfeld und erklärt den Grund.
-- Ein Hackolade-Export des Datenmodells liegt in [docs](docs/). Er enthält Meeting, Task und User, aber noch nicht Traktandum, Entscheid und Information.
+- Ein Hackolade-Export des Datenmodells liegt in [docs](docs/). Er enthält alle Modelle (Meeting, Traktandum, Entscheid, Information, Pendenz und User) und entspricht den Mongoose-Modellen im Backend. Bei Änderungen an den Modellen muss er nachgeführt werden.
 
 Die Kategorien mit ihren Farben stehen in `backend/src/config/categories.js` und `frontend/src/config/categories.js`.
 

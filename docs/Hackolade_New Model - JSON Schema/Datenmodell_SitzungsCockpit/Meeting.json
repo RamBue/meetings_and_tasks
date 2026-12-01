@@ -7,10 +7,17 @@
             "type": "string"
         },
         "title": {
-            "type": "string"
+            "type": "string",
+            "minLength": 3
         },
-        "description": {
-            "type": "string"
+        "category": {
+            "type": "string",
+            "enum": [
+                "Führungsteam-Meeting",
+                "Klausur Publishing",
+                "Management-Meeting",
+                "Präsentation"
+            ]
         },
         "location": {
             "type": "string"
@@ -52,6 +59,24 @@
             "type": "string",
             "pattern": "^[a-fA-F0-9]{24}$"
         },
+        "protocolFileName": {
+            "type": "string"
+        },
+        "protocolOriginalName": {
+            "type": "string"
+        },
+        "protocolUploadedAt": {
+            "type": "string",
+            "format": "date"
+        },
+        "protocolApproved": {
+            "type": "boolean",
+            "default": false
+        },
+        "protocolCorrections": {
+            "type": "string",
+            "default": ""
+        },
         "createdAt": {
             "type": "string",
             "format": "date"
@@ -64,6 +89,7 @@
     "additionalProperties": false,
     "required": [
         "title",
+        "category",
         "startsAt",
         "endsAt"
     ]

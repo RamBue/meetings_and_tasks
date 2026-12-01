@@ -1,0 +1,52 @@
+{
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "type": "object",
+    "title": "AgendaItem",
+    "properties": {
+        "_id": {
+            "type": "string"
+        },
+        "title": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 150
+        },
+        "description": {
+            "type": "string",
+            "maxLength": 500
+        },
+        "responsibleUser": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{24}$"
+        },
+        "plannedFrom": {
+            "type": "string"
+        },
+        "plannedTo": {
+            "type": "string"
+        },
+        "actualFrom": {
+            "type": "string"
+        },
+        "actualTo": {
+            "type": "string"
+        },
+        "meetingId": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{24}$"
+        },
+        "createdAt": {
+            "type": "string",
+            "format": "date"
+        },
+        "updatedAt": {
+            "type": "string",
+            "format": "date"
+        }
+    },
+    "additionalProperties": false,
+    "required": [
+        "title",
+        "meetingId"
+    ]
+}

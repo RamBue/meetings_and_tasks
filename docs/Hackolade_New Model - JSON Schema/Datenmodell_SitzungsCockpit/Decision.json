@@ -1,0 +1,45 @@
+{
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "type": "object",
+    "title": "Decision",
+    "properties": {
+        "_id": {
+            "type": "string"
+        },
+        "number": {
+            "type": "number"
+        },
+        "topic": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 100
+        },
+        "description": {
+            "type": "string",
+            "maxLength": 500
+        },
+        "meetingId": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{24}$"
+        },
+        "agendaItemId": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{24}$"
+        },
+        "createdAt": {
+            "type": "string",
+            "format": "date"
+        },
+        "updatedAt": {
+            "type": "string",
+            "format": "date"
+        }
+    },
+    "additionalProperties": false,
+    "required": [
+        "number",
+        "topic",
+        "meetingId",
+        "agendaItemId"
+    ]
+}
