@@ -113,11 +113,11 @@ export async function getMeetingById(req, res) {
       if (dayAfterPrevious < dayStart) rangeStart = dayAfterPrevious;
     }
 
-    // Ausgenommen sind erledigte Pendenzen sowie Pendenzen, die bei einem
-    // Traktandum dieses Meetings erfasst wurden, denn die erscheinen schon dort.
+    // Erledigte Pendenzen bleiben in der Liste (das Frontend zeigt sie
+    // durchgestrichen). Ausgenommen sind Pendenzen, die bei einem Traktandum
+    // dieses Meetings erfasst wurden, denn die erscheinen schon dort.
     // Pendenzen aus anderen Meetings haben ein Traktandum und gehören hierher.
     const tasks = await Task.find({
-      status: { $ne: "done" },
       dueDate: { $gte: rangeStart, $lt: dayEnd },
       agendaItemId: { $nin: agendaItems.map((item) => item._id) },
     }).sort({ dueDate: 1 });
