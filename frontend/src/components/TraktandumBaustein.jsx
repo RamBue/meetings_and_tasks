@@ -64,6 +64,9 @@ function TraktandumBaustein({
   const [users, setUsers] = useState([]);
   const [isEditing, setIsEditing] = useState(false);
   const [title, setTitle] = useState(agendaItem?.title || "");
+  const [description, setDescription] = useState(
+    agendaItem?.description || "",
+  );
   const [responsibleUser, setResponsibleUser] = useState(
     agendaItem?.responsibleUser?._id || "",
   );
@@ -124,6 +127,7 @@ function TraktandumBaustein({
 
   const resetForm = () => {
     setTitle(agendaItem?.title || "");
+    setDescription(agendaItem?.description || "");
     setResponsibleUser(agendaItem?.responsibleUser?._id || "");
     setPlannedFrom(agendaItem?.plannedFrom || "");
     setPlannedTo(agendaItem?.plannedTo || "");
@@ -169,6 +173,7 @@ function TraktandumBaustein({
 
     const payload = {
       title,
+      description,
       responsibleUser: responsibleUser || null,
       plannedFrom,
       plannedTo,
@@ -234,6 +239,18 @@ function TraktandumBaustein({
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="Titel des Traktandums"
                   required
+                />
+              </Form.Group>
+
+              <Form.Group className="mb-3">
+                <Form.Label>Beschreibung</Form.Label>
+                <Form.Control
+                  as="textarea"
+                  rows={3}
+                  maxLength={500}
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
+                  placeholder="Beschreibung des Traktandums"
                 />
               </Form.Group>
 
@@ -355,6 +372,12 @@ function TraktandumBaustein({
                   </Button>
                 </Stack>
               </div>
+
+              {agendaItem.description && (
+                <Card.Text className="mb-2" style={{ whiteSpace: "pre-line" }}>
+                  {agendaItem.description}
+                </Card.Text>
+              )}
 
               <Card.Text className="text-muted mb-0">
                 <small>

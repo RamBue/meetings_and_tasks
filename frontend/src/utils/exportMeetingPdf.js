@@ -436,6 +436,9 @@ export async function exportMeetingPdf({
       ensureSpace(40);
       beginContainer({ fill: LIGHT, pad: 4 });
       textLine(agendaItem.title, { size: 12, bold: true, gap: 1 });
+      if (agendaItem.description) {
+        textLine(agendaItem.description, { size: 9.5, gap: 2 });
+      }
       textLine(agendaMeta(agendaItem), { size: 8.5, color: MUTED, gap: 3 });
 
       decisions.forEach((decision) =>
@@ -462,6 +465,9 @@ export async function exportMeetingPdf({
       ensureSpace(25);
       beginContainer({ fill: LIGHT, pad: 4 });
       textLine(item.title, { size: 12, bold: true, gap: 1 });
+      if (item.description) {
+        textLine(item.description, { size: 9.5, gap: 2 });
+      }
       textLine(agendaMeta(item), { size: 8.5, color: MUTED, gap: 0 });
       endContainer();
       y += 3;

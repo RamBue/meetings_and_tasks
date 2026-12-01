@@ -197,7 +197,7 @@ Meeting ──< AgendaItem (Traktandum) ──< Decision (Entscheid)
 ```
 
 - Ein Meeting hat Titel, Kategorie, Ort, Beginn und Ende, Besetzung (Leitung, Bereichsleitung, Entschuldigte, Gäste, Protokoll) und die Angaben zum Protokoll (hochgeladene PDF, Genehmigung, Korrekturen).
-- Ein Traktandum gehört zu einem Meeting und hat Verantwortliche sowie geplante und effektive Zeiten.
+- Ein Traktandum gehört zu einem Meeting und hat eine Beschreibung (Freitext, max. 500 Zeichen), Verantwortliche sowie geplante und effektive Zeiten.
 - Entscheide, Informationen und Pendenzen können einem Traktandum zugeordnet sein.
 - **Zuordnung der Pendenzen:** Auf der Meeting-Detailseite erscheinen unter «Fällige Pendenzen aus vorherigen Meetings» alle Pendenzen, deren Fälligkeitsdatum zwischen dem Tag nach dem letzten Meeting (egal welcher Kategorie) und dem Tag des Meetings liegt, den Meeting-Tag eingeschlossen. Gibt es kein früheres Meeting, zählt nur der Meeting-Tag. Erledigte Pendenzen werden dort nicht angezeigt, ebenso nicht die Pendenzen, die bei einem Traktandum desselben Meetings erfasst wurden (sie erscheinen nur dort). Wer das Datum ändert, verschiebt die Pendenz damit automatisch in das passende Meeting.
 - **Traktandum verschieben:** Im Bearbeiten-Formular eines Traktandums steht das Meeting-Datum. Ein anderes Datum verschiebt das Traktandum in das Meeting, das an diesem Tag stattfindet. Gibt es an dem Tag kein Meeting, erscheint eine Meldung. Bei mehreren Meetings am selben Tag gilt dasjenige mit derselben Kategorie, sonst bleibt die Zuordnung offen.

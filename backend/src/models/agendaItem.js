@@ -10,6 +10,12 @@ const agendaItemSchema = new mongoose.Schema(
       maxlength: 150,
     },
 
+    description: {
+      type: String,
+      trim: true,
+      maxlength: 500,
+    },
+
     responsibleUser: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",

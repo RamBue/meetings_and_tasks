@@ -10,6 +10,7 @@ import { handleError } from "../utils/errors.js";
 // Felder, die ein Client setzen darf
 const AGENDA_ITEM_FIELDS = [
   "title",
+  "description",
   "responsibleUser",
   "plannedFrom",
   "plannedTo",
