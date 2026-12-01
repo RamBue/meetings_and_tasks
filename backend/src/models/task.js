@@ -59,6 +59,11 @@ const taskSchema = new mongoose.Schema(
       type: Date,
       required: true,
     },
+
+    // Zeitpunkt, an dem die Pendenz als erledigt markiert wurde (sonst leer)
+    completedAt: {
+      type: Date,
+    },
   },
   { timestamps: true },
 );

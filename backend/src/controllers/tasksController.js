@@ -68,6 +68,7 @@ export async function getTaskById(req, res) {
 export async function createTask(req, res) {
   try {
     const task = pick(req.body, TASK_FIELDS);
+    if (task.status === "done") task.completedAt = new Date();
     const newTask = new Task(task);
     const savedTask = await newTask.save();
     notifyChange("task", "created", savedTask._id);
@@ -81,13 +82,21 @@ export async function createTask(req, res) {
 // UPDATE task
 export async function updateTask(req, res) {
   try {
-    const updatedTask = await Task.findByIdAndUpdate(
-      req.params.id,
-      pick(req.body, TASK_FIELDS),
-      {
-        new: true,
-      },
-    );
+    const updates = pick(req.body, TASK_FIELDS);
+
+    // Zeitpunkt des Erledigens nur beim Wechsel des Status festhalten
+    if (updates.status !== undefined) {
+      const existing = await Task.findById(req.params.id).select("status");
+      if (existing && updates.status === "done" && existing.status !== "done") {
+        updates.completedAt = new Date();
+      } else if (updates.status !== "done") {
+        updates.completedAt = null;
+      }
+    }
+
+    const updatedTask = await Task.findByIdAndUpdate(req.params.id, updates, {
+      new: true,
+    });
     if (!updatedTask)
       return res.status(404).json({ message: "Task not found" });
 
