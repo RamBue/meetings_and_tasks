@@ -147,6 +147,7 @@ function MeetingDetailPage() {
                 <PendenzBaustein
                   key={task._id}
                   task={task}
+                  completedMeetingId={meeting._id}
                   meetingCategory={meeting.category}
                   meetingStartsAt={meeting.startsAt}
                   onSaved={loadMeeting}

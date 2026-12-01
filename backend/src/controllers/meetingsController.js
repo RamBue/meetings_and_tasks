@@ -113,16 +113,16 @@ export async function getMeetingById(req, res) {
       if (dayAfterPrevious < dayStart) rangeStart = dayAfterPrevious;
     }
 
-    // Erledigte Pendenzen erscheinen nur, wenn sie am Tag dieses Meetings
-    // erledigt wurden (das Frontend zeigt sie durchgestrichen). Früher
-    // erledigte Pendenzen sind ausgeblendet. Ausgenommen sind ausserdem
-    // Pendenzen, die bei einem Traktandum dieses Meetings erfasst wurden, denn
-    // die erscheinen schon dort. Pendenzen aus anderen Meetings haben ein
-    // Traktandum und gehören hierher.
+    // Erledigte Pendenzen erscheinen nur, wenn sie in diesem Meeting abgehakt
+    // wurden (das Frontend zeigt sie durchgestrichen). Anderswo erledigte
+    // Pendenzen sind ausgeblendet. Ausgenommen sind ausserdem Pendenzen, die
+    // bei einem Traktandum dieses Meetings erfasst wurden, denn die erscheinen
+    // schon dort. Pendenzen aus anderen Meetings haben ein Traktandum und
+    // gehören hierher.
     const tasks = await Task.find({
       $or: [
         { status: { $ne: "done" } },
-        { completedAt: { $gte: dayStart, $lt: dayEnd } },
+        { completedInMeeting: meeting._id },
       ],
       dueDate: { $gte: rangeStart, $lt: dayEnd },
       agendaItemId: { $nin: agendaItems.map((item) => item._id) },

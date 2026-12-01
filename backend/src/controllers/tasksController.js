@@ -1,6 +1,6 @@
 import Task from "../models/task.js";
 import { notifyChange } from "../config/socket.js";
-import { pick } from "../utils/sanitize.js";
+import { isObjectIdString, pick } from "../utils/sanitize.js";
 import { handleError } from "../utils/errors.js";
 
 // Felder, die ein Client setzen darf
@@ -13,6 +13,7 @@ const TASK_FIELDS = [
   "assignedUser",
   "status",
   "dueDate",
+  "completedInMeeting",
 ];
 
 // GET all tasks
@@ -68,7 +69,6 @@ export async function getTaskById(req, res) {
 export async function createTask(req, res) {
   try {
     const task = pick(req.body, TASK_FIELDS);
-    if (task.status === "done") task.completedAt = new Date();
     const newTask = new Task(task);
     const savedTask = await newTask.save();
     notifyChange("task", "created", savedTask._id);
@@ -84,14 +84,16 @@ export async function updateTask(req, res) {
   try {
     const updates = pick(req.body, TASK_FIELDS);
 
-    // Zeitpunkt des Erledigens nur beim Wechsel des Status festhalten
-    if (updates.status !== undefined) {
-      const existing = await Task.findById(req.params.id).select("status");
-      if (existing && updates.status === "done" && existing.status !== "done") {
-        updates.completedAt = new Date();
-      } else if (updates.status !== "done") {
-        updates.completedAt = null;
-      }
+    if (
+      updates.completedInMeeting &&
+      !isObjectIdString(updates.completedInMeeting)
+    ) {
+      return res.status(400).json({ message: "Invalid completedInMeeting" });
+    }
+
+    // Wird die Pendenz wieder geöffnet, entfällt die Zuordnung zum Meeting
+    if (updates.status !== undefined && updates.status !== "done") {
+      updates.completedInMeeting = null;
     }
 
     const updatedTask = await Task.findByIdAndUpdate(req.params.id, updates, {

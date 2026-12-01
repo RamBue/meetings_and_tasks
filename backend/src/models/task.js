@@ -60,9 +60,11 @@ const taskSchema = new mongoose.Schema(
       required: true,
     },
 
-    // Zeitpunkt, an dem die Pendenz als erledigt markiert wurde (sonst leer)
-    completedAt: {
-      type: Date,
+    // Meeting, in dem die Pendenz als erledigt abgehakt wurde (sonst leer).
+    // Damit bleibt sie dort durchgestrichen sichtbar.
+    completedInMeeting: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Meeting",
     },
   },
   { timestamps: true },

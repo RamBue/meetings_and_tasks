@@ -16,6 +16,7 @@ function PendenzBaustein({
   meetingCategory,
   meetingStartsAt,
   agendaItemId,
+  completedMeetingId,
   onSaved,
   onCancelNew,
 }) {
@@ -84,8 +85,13 @@ function PendenzBaustein({
 
   const toggleDone = async () => {
     try {
+      const markDone = task.status !== "done";
       await updateTask(task._id, {
-        status: task.status === "done" ? "open" : "done",
+        status: markDone ? "done" : "open",
+        // Merkt sich, in welchem Meeting abgehakt wurde (bleibt dort sichtbar)
+        ...(markDone && completedMeetingId
+          ? { completedInMeeting: completedMeetingId }
+          : {}),
       });
       onSaved();
     } catch (err) {
